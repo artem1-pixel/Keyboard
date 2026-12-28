@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o "KeyPro (1).zip"
+      - run: unzip -o "$(ls KeyPro[0-9]*.zip | sort -V | tail -1)"
       - run: unzip -o "$(ls KeyPro[0-9]*.zip | sort -V | tail -1)"
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
